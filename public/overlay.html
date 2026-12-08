@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chess Record Overlay</title>
+<!--
+  OBS Browser Source: http://localhost:4510/overlay
+  Optional modules via query string, e.g. /overlay?strip=1&score=1&timer=1&record=1
+-->
+<style>
+  :root {
+    --win: #4CAF50;
+    --draw: #BDBDBD;
+    --loss: #F44336;
+  }
+  html, body {
+    margin: 0;
+    background: transparent;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #fff;
+  }
+  .card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 12px;
+    padding: 14px 32px;
+    background: rgba(0, 0, 0, .6);
+    border-radius: 28px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, .5);
+  }
+  .counts {
+    display: flex;
+    gap: 28px;
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .win { color: var(--win); }
+  .draw { color: var(--draw); }
+  .loss { color: var(--loss); }
+  .streak {
+    font-size: 40px;
+    font-weight: 700;
+  }
+  .extra {
+    font-size: 28px;
+    font-weight: 600;
+    opacity: .9;
+  }
+  .extra[hidden] {
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="counts">
+      <span class="win">🟩 <span id="wins">0</span></span>
+      <span class="draw">⬜ <span id="draws">0</span></span>
+      <span class="loss">🟥 <span id="losses">0</span></span>
+    </div>
+    <div class="streak" id="streak" hidden></div>
+    <div class="extra" id="strip" hidden></div>
+    <div class="extra" id="extras" hidden></div>
+  </div>
+
+<script type="module" src="/client/overlay.js"></script>
+</body>
+</html>

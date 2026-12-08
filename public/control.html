@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Record Control</title>
+<style>
+  body {
+    margin: 0;
+    padding: 24px;
+    background: #181a1f;
+    color: #eee;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 0 0 16px;
+  }
+  .summary {
+    background: #23262d;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+  .summary .muted {
+    color: #888;
+    font-size: 14px;
+  }
+  .row {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .row.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .row.two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  button {
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 18px 12px;
+    cursor: pointer;
+    background: #3a3f4a;
+  }
+  button:hover {
+    filter: brightness(1.15);
+  }
+  button:active {
+    transform: scale(.97);
+  }
+  .win { background: #4CAF50; }
+  .draw { background: #BDBDBD; color: #111; }
+  .loss { background: #F44336; }
+  .small {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .danger {
+    background: #7a2a2a;
+  }
+  .hint {
+    color: #888;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  #status {
+    color: #888;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>♟ Chess Record</h1>
+
+  <div class="summary">
+    <div id="record">🟩 0 &nbsp; ⬜ 0 &nbsp; 🟥 0</div>
+    <div id="streak" class="muted">No streak</div>
+    <div id="meta" class="muted"></div>
+  </div>
+
+  <div class="row three">
+    <button class="win" data-result="W">+ Win</button>
+    <button class="draw" data-result="D">+ Draw</button>
+    <button class="loss" data-result="L">+ Loss</button>
+  </div>
+
+  <div class="row two">
+    <button id="undo">Undo</button>
+    <button id="reset" class="danger">Reset Session</button>
+  </div>
+
+  <div class="row two">
+    <button id="export" class="small">Export JSON</button>
+    <button id="import" class="small">Import JSON</button>
+  </div>
+  <input id="file" type="file" accept="application/json" hidden>
+
+  <div id="status"></div>
+  <div class="hint">Shortcuts: W = win, D = draw, L = loss, Ctrl/Cmd+Z = undo</div>
+</main>
+
+<script type="module" src="/client/control.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "scorekeeper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OBS overlay that tracks a live chess stream record",
+  "scripts": {
+    "build": "tsc -p tsconfig.server.json && tsc -p tsconfig.client.json",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "start": "npm run build && node dist/server/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
