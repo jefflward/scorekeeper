@@ -5,7 +5,7 @@
 <title>Chess Record Overlay</title>
 <!--
   OBS Browser Source: http://localhost:4510/overlay
-  Optional modules via query string, e.g. /overlay?streak=1&strip=1&score=1&timer=1&record=1
+  Optional modules via query string, e.g. /overlay?streak=1&compact=1&strip=1&score=1&timer=1&record=1
 -->
 <style>
   :root {
@@ -44,6 +44,13 @@
     font-size: 40px;
     font-weight: 700;
   }
+  .streak.inline {
+    font-size: 56px;
+    line-height: 1.1;
+  }
+  .streak[hidden] {
+    display: none;
+  }
   .extra {
     font-size: 28px;
     font-weight: 600;
@@ -56,7 +63,7 @@
 </head>
 <body>
   <div class="card">
-    <div class="counts">
+    <div class="counts" id="counts">
       <span class="win">🟩 <span id="wins">0</span></span>
       <span class="draw">⬜ <span id="draws">0</span></span>
       <span class="loss">🟥 <span id="losses">0</span></span>

@@ -115,6 +115,7 @@ Add query parameters to the overlay URL to turn on extras:
 | Parameter | Adds | Example |
 |---|---|---|
 | `streak=1` | Current streak (hidden by default) | `🔥 W4` |
+| `compact=1` | Shows the streak at the right end of the W/D/L counts line (implies `streak=1`) | `🟩 3 ⬜ 1 🟥 2 🔥 W3` |
 | `strip=1` | The last 8 results as colored squares | `🟩🟩🟥🟩⬜🟩🟥🟥` |
 | `score=1` | Score %, calculated as (wins + draws × 0.5) / games | `67%` |
 | `record=1` | Compact W-D-L record | `12-4-8` |

@@ -2,10 +2,12 @@ import type { SessionState } from '../shared/model.js';
 import { computeStats, formatElapsed, recentStrip } from '../shared/stats.js';
 import { byId, subscribe } from './api.js';
 
-// Optional modules via query string, e.g. /overlay?streak=1&strip=1&score=1&timer=1&record=1
+// Optional modules via query string, e.g. /overlay?streak=1&compact=1&strip=1&score=1&timer=1&record=1
 const params = new URLSearchParams(location.search);
+// compact=1 puts the streak at the right end of the counts line and implies streak=1.
+const compact = params.get('compact') === '1';
 const show = {
-  streak: params.get('streak') === '1',
+  streak: compact || params.get('streak') === '1',
   strip: params.get('strip') === '1',
   score: params.get('score') === '1',
   timer: params.get('timer') === '1',
@@ -13,6 +15,7 @@ const show = {
 };
 
 const el = {
+  counts: byId('counts'),
   wins: byId('wins'),
   draws: byId('draws'),
   losses: byId('losses'),
@@ -20,6 +23,11 @@ const el = {
   strip: byId('strip'),
   extras: byId('extras'),
 };
+
+if (compact) {
+  el.counts.append(el.streak);
+  el.streak.classList.add('inline');
+}
 
 let current: SessionState = { history: [], startedAt: Date.now() };
 
