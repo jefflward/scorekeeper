@@ -11,7 +11,7 @@ A lightweight OBS overlay that tracks your win/draw/loss record and current stre
 
 - **One-click tracking** with Win, Draw and Loss buttons, plus Undo and Reset Session.
 - **Live overlay** that updates the moment you record a result, with no refresh.
-- **Streak detection:** `🔥 W4`, `💀 L3`, `🤝 D2`, or nothing before the first game.
+- **Optional streak display** (add `streak=1`): `🔥 W4`, `💀 L3`, `🤝 D2`, or nothing before the first game.
 - **Transparent background** and a rounded dark pill that sits cleanly over a board or webcam.
 - **Persistent:** the session survives browser refreshes, OBS restarts and reboots.
 - **Keyboard shortcuts** on the control page.
@@ -114,6 +114,7 @@ Add query parameters to the overlay URL to turn on extras:
 
 | Parameter | Adds | Example |
 |---|---|---|
+| `streak=1` | Current streak (hidden by default) | `🔥 W4` |
 | `strip=1` | The last 8 results as colored squares | `🟩🟩🟥🟩⬜🟩🟥🟥` |
 | `score=1` | Score %, calculated as (wins + draws × 0.5) / games | `67%` |
 | `record=1` | Compact W-D-L record | `12-4-8` |
@@ -122,10 +123,12 @@ Add query parameters to the overlay URL to turn on extras:
 Combine them with `&`, for example:
 
 ```
-http://localhost:4510/overlay?strip=1&score=1
+http://localhost:4510/overlay?streak=1&strip=1&score=1
 ```
 
 ### Streak rules
+
+The streak is off by default on the overlay. Add `streak=1` to the overlay URL to show it.
 
 The streak is based on the most recent result and counts back through consecutive matching results.
 

@@ -2,9 +2,10 @@ import type { SessionState } from '../shared/model.js';
 import { computeStats, formatElapsed, recentStrip } from '../shared/stats.js';
 import { byId, subscribe } from './api.js';
 
-// Optional modules via query string, e.g. /overlay?strip=1&score=1&timer=1&record=1
+// Optional modules via query string, e.g. /overlay?streak=1&strip=1&score=1&timer=1&record=1
 const params = new URLSearchParams(location.search);
 const show = {
+  streak: params.get('streak') === '1',
   strip: params.get('strip') === '1',
   score: params.get('score') === '1',
   timer: params.get('timer') === '1',
@@ -28,8 +29,8 @@ function render(): void {
   el.draws.textContent = String(stats.draws);
   el.losses.textContent = String(stats.losses);
 
-  el.streak.hidden = !stats.streak;
-  if (stats.streak) {
+  el.streak.hidden = !show.streak || !stats.streak;
+  if (show.streak && stats.streak) {
     el.streak.textContent = stats.streak.label;
   }
 
