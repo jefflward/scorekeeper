@@ -1,5 +1,5 @@
-import type { SessionState } from '../shared/model.js';
-import { computeStats, formatElapsed, recentStrip } from '../shared/stats.js';
+import type { Result, SessionState } from '../shared/model.js';
+import { computeStats, formatElapsed, recentResults } from '../shared/stats.js';
 import { byId, subscribe } from './api.js';
 
 // Optional modules via query string, e.g. /overlay?streak=1&compact=1&strip=1&score=1&timer=1&record=1
@@ -29,6 +29,12 @@ if (compact) {
   el.streak.classList.add('inline');
 }
 
+const STRIP_ICON: Record<Result, string> = {
+  W: 'icon plus win-bg',
+  D: 'icon equals draw-bg',
+  L: 'icon minus loss-bg',
+};
+
 let current: SessionState = { history: [], startedAt: Date.now() };
 
 function render(): void {
@@ -44,7 +50,13 @@ function render(): void {
 
   el.strip.hidden = !show.strip || stats.total === 0;
   if (show.strip) {
-    el.strip.textContent = recentStrip(current.history);
+    const icons = recentResults(current.history).map((result) => {
+      const icon = document.createElement('span');
+      icon.className = STRIP_ICON[result];
+      icon.setAttribute('aria-hidden', 'true');
+      return icon;
+    });
+    el.strip.replaceChildren(...icons);
   }
 
   const parts: string[] = [];

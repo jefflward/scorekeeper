@@ -1,6 +1,5 @@
 import type { Result } from './model.js';
 
-export const EMOJI: Record<Result, string> = { W: '🟩', D: '⬜', L: '🟥' };
 const STREAK_ICON: Record<Result, string> = { W: '🔥', D: '🤝', L: '💀' };
 
 export interface Streak {
@@ -40,8 +39,8 @@ export function computeStats(history: readonly Result[]): Stats {
   return { wins, draws, losses, total, streak, scorePct };
 }
 
-export function recentStrip(history: readonly Result[], size = 8): string {
-  return history.slice(-size).map((r) => EMOJI[r]).join('');
+export function recentResults(history: readonly Result[], size = 8): Result[] {
+  return history.slice(-size);
 }
 
 export function formatElapsed(startedAt: number, now: number = Date.now()): string {

@@ -72,9 +72,13 @@
     background-image: linear-gradient(var(--ink), var(--ink));
     background-size: 10px 2px;
   }
-  .win .icon { background-color: var(--win); }
-  .draw .icon { background-color: var(--draw); }
-  .loss .icon { background-color: var(--loss); }
+  .icons {
+    display: flex;
+    gap: 3px;
+  }
+  .win-bg, .win .icon { background-color: var(--win); }
+  .draw-bg, .draw .icon { background-color: var(--draw); }
+  .loss-bg, .loss .icon { background-color: var(--loss); }
   .streak {
     font-size: 20px;
     font-weight: 700;
@@ -104,7 +108,7 @@
       <span class="result loss"><span class="icon minus" aria-hidden="true"></span><span id="losses">0</span></span>
     </div>
     <div class="streak" id="streak" hidden></div>
-    <div class="extra" id="strip" hidden></div>
+    <div class="extra icons" id="strip" hidden></div>
     <div class="extra" id="extras" hidden></div>
   </div>
 
