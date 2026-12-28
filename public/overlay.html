@@ -9,9 +9,10 @@
 -->
 <style>
   :root {
-    --win: #4CAF50;
-    --draw: #BDBDBD;
-    --loss: #F44336;
+    --win: #81B64C;
+    --draw: #A7A6A2;
+    --loss: #FA412D;
+    --icon-ink: #181A1B;
   }
   html, body {
     margin: 0;
@@ -25,34 +26,68 @@
     align-items: center;
     gap: 8px;
     margin: 12px;
-    padding: 14px 32px;
-    background: rgba(0, 0, 0, .6);
-    border-radius: 28px;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, .5);
+    padding: 10px 16px;
+    background: #181A1B;
+    border: 1px solid #383B3D;
+    border-radius: 10px;
   }
   .counts {
     display: flex;
-    gap: 28px;
-    font-size: 56px;
-    font-weight: 800;
-    line-height: 1.1;
-  }
-  .win { color: var(--win); }
-  .draw { color: var(--draw); }
-  .loss { color: var(--loss); }
-  .streak {
-    font-size: 40px;
+    align-items: center;
+    gap: 16px;
+    font-size: 20px;
     font-weight: 700;
+    line-height: 1;
+  }
+  .result {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .icon {
+    display: block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    background-repeat: no-repeat;
+    background-position: center;
+    --ink: var(--icon-ink);
+  }
+  /* Symbols are drawn with gradients (not text) so they are exactly centered. */
+  .icon.plus {
+    background-image:
+      linear-gradient(var(--ink), var(--ink)),
+      linear-gradient(var(--ink), var(--ink));
+    background-size: 10px 2px, 2px 10px;
+  }
+  .icon.equals {
+    background-image:
+      linear-gradient(var(--ink), var(--ink)),
+      linear-gradient(var(--ink), var(--ink));
+    background-size: 10px 2px, 10px 2px;
+    background-position: center 4px, center 10px;
+  }
+  .icon.minus {
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-size: 10px 2px;
+  }
+  .win .icon { background-color: var(--win); }
+  .draw .icon { background-color: var(--draw); }
+  .loss .icon { background-color: var(--loss); }
+  .streak {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
   }
   .streak.inline {
-    font-size: 56px;
-    line-height: 1.1;
+    margin-left: 4px;
   }
   .streak[hidden] {
     display: none;
   }
   .extra {
-    font-size: 28px;
+    font-size: 16px;
     font-weight: 600;
     opacity: .9;
   }
@@ -64,9 +99,9 @@
 <body>
   <div class="card">
     <div class="counts" id="counts">
-      <span class="win">🟩 <span id="wins">0</span></span>
-      <span class="draw">⬜ <span id="draws">0</span></span>
-      <span class="loss">🟥 <span id="losses">0</span></span>
+      <span class="result win"><span class="icon plus" aria-hidden="true"></span><span id="wins">0</span></span>
+      <span class="result draw"><span class="icon equals" aria-hidden="true"></span><span id="draws">0</span></span>
+      <span class="result loss"><span class="icon minus" aria-hidden="true"></span><span id="losses">0</span></span>
     </div>
     <div class="streak" id="streak" hidden></div>
     <div class="extra" id="strip" hidden></div>
