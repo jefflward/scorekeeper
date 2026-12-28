@@ -4,7 +4,9 @@ import { computeStats, formatElapsed } from '../shared/stats.js';
 import { byId, send, subscribe } from './api.js';
 
 const el = {
-  record: byId('record'),
+  wins: byId('wins'),
+  draws: byId('draws'),
+  losses: byId('losses'),
   streak: byId('streak'),
   meta: byId('meta'),
   status: byId('status'),
@@ -19,8 +21,11 @@ function setStatus(message: string): void {
 
 function render(): void {
   const stats = computeStats(current.history);
-  el.record.textContent = `🟩 ${stats.wins}   ⬜ ${stats.draws}   🟥 ${stats.losses}`;
-  el.streak.textContent = stats.streak ? stats.streak.label : 'No streak';
+  el.wins.textContent = String(stats.wins);
+  el.draws.textContent = String(stats.draws);
+  el.losses.textContent = String(stats.losses);
+  el.streak.hidden = !stats.streak;
+  el.streak.textContent = stats.streak ? stats.streak.label : '';
   const score = stats.scorePct === null ? '–' : `${stats.scorePct}%`;
   el.meta.textContent = `${stats.total} games • score ${score} • ${formatElapsed(current.startedAt)}`;
 }
